@@ -122,6 +122,7 @@ Code: `src/lib/server/spielplanSync.ts` (`synchronisiereSpielplan(saison)`, `fue
 
 - Commit-Konvention `feat:` / `docs:` / `fix:` / `refactor:` mit Bullet-Body.
 - Versionierung nach SemVer (`package.json`, `CHANGELOG.md`, Git-Tag `vX.Y.Z` nach dem Merge). In `0.x`: `feat:` → MINOR, nur `fix:` → PATCH. Details im README unter „Versionierung“.
+- Branch-Modell: Feature-Branch → PR nach `develop` (Test-URL) → Release per Merge `develop` → `main` (live). Nicht direkt auf `main` arbeiten.
 - Größere Schritte werden als strukturierter Prompt formuliert und in VS Code mit Copilot umgesetzt. Danach folgt eine Kontrolle durch den Entwickler.
 - Bei Unsicherheit über den Implementierungsstand nachfragen statt annehmen.
 - Antworten und Kommentare auf Deutsch.

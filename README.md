@@ -19,6 +19,7 @@
 - [Setup / Lokale Entwicklung](#setup--lokale-entwicklung)
 - [Deployment](#deployment)
 - [Git-Konventionen](#git-konventionen)
+- [Branches und Releases](#branches-und-releases)
 - [Versionierung](#versionierung)
 - [Offene Punkte](#offene-punkte)
 
@@ -307,12 +308,19 @@ Commits folgen der Konvention `feat:` / `docs:` / `fix:` / `refactor:` mit Bulle
 
 Größere Implementierungsschritte werden häufig als strukturierter Prompt für GitHub Copilot formuliert und dann in VS Code ausgeführt. Wiederkehrende Konventionen und der Grund für bestimmte Architekturentscheidungen stehen in `.github/copilot-instructions.md`.
 
+## Branches und Releases
+
+- **`main`** ist live: Netlify deployt jeden Push automatisch auf seefuechse.netlify.app.
+- **`develop`** sammelt neue Features. Feature-Branches gehen per PR nach `develop`; Netlify baut `develop` als Branch-Deploy (Test-URL `develop--seefuechse.netlify.app`) und jeden PR als Deploy Preview.
+- Ein Release ist ein Merge `develop` → `main` (z. B. das Weihnachts-Update 2026), danach wird getaggt.
+- Test-URLs nutzen dieselbe Supabase-Datenbank wie live. Schema-Änderungen deshalb nur rückwärtskompatibel (z. B. neue Spalte mit NULL erlaubt), damit die Live-App weiterläuft.
+
 ## Versionierung
 
 - **Semantic Versioning** in `package.json` (`MAJOR.MINOR.PATCH`). Solange die App in `0.x` ist, gilt: ein Release mit mindestens einem `feat:` erhöht MINOR (0.2.0 → 0.3.0), eins nur mit `fix:` erhöht PATCH (0.2.0 → 0.2.1). `docs:` und `refactor:` allein brauchen keine neue Version.
 - **1.0.0** ist der Start für alle Mitglieder (nach der Vorstand-Testphase).
 - Jede Version bekommt einen Eintrag in `CHANGELOG.md` (Neu / Geändert / Behoben). Kleinere Änderungen sammeln sich unter „Unveröffentlicht“.
-- Nach dem Merge auf `main` wird die Version getaggt: `git tag -a v0.2.0 -m "v0.2.0" && git push origin v0.2.0`.
+- Beim Release (Merge `develop` → `main`) wird die Version getaggt: `git tag -a v0.2.0 -m "v0.2.0" && git push origin v0.2.0`.
 - Die App zeigt die Version auf Dashboard und Login-Seite an (`__APP_VERSION__` aus `vite.config.js`, Komponente `AppVersion.svelte`).
 
 ## Offene Punkte
