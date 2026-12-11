@@ -26,7 +26,7 @@ Keine alternativen Frameworks/Libraries vorschlagen. Next.js/React ist bewusst z
 ## 3. Verbindliche Konventionen
 
 - DK-Besitzer-Status wird zur Laufzeit abgeleitet (`dauerkarten.besitzer_id = user.id`), niemals als eigene Rolle gespeichert.
-- Sämtlicher DB-Zugriff läuft server-seitig über Drizzle. `supabase-js` ausschließlich für Auth.
+- Sämtlicher DB-Zugriff läuft server-seitig über Drizzle. `supabase-js` ausschließlich für Auth. Einzige Ausnahme: Datei-Upload/-Löschen im Storage-Bucket `profilbilder` serverseitig über `supabaseAdmin` (`src/lib/server/profilbild.ts`); der Pfad steht per Drizzle in `mitglieder.profilbild_pfad`.
 - Data API (PostgREST) ist bewusst deaktiviert, nur server-seitiges Drizzle.
 - Postgres-Enum-Werte exakt einhalten:
   - `mitglieder.status`: `ausstehend` / `aktiv` / `abgelehnt`
