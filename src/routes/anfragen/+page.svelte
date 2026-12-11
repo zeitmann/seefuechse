@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Avatar from '$lib/components/Avatar.svelte';
 	import { enhance } from '$app/forms';
 	import Header from '$lib/components/Header.svelte';
 	import Card from '$lib/components/Card.svelte';
@@ -79,7 +80,10 @@
 								<div class="zeile-info">
 									<p class="zeile-titel">{bewerbung.gegner}</p>
 									<p class="zeile-sub">{metaZeile(bewerbung.wettbewerb, bewerbung.datum)}</p>
-									<p class="zeile-sub">Karte von {bewerbung.besitzerName}</p>
+									<p class="zeile-sub person-inline">
+										Karte von <Avatar name={bewerbung.besitzerName} pfad={bewerbung.besitzerProfilbild} groesse={18} />
+										{bewerbung.besitzerName}
+									</p>
 								</div>
 								<div class="zeile-aktion">
 									<span class="status-badge status-{bewerbung.status}">
@@ -124,6 +128,7 @@
 									{#each freigabe.bewerberListe as bewerber (bewerber.id)}
 										<div class="bewerber-zeile">
 											<span class="bewerber-text">
+												<Avatar name={bewerber.name} pfad={bewerber.profilbildPfad} groesse={24} />
 												{bewerber.name}
 												<span class="bewerber-status">({bewerber.status})</span>
 											</span>
@@ -306,6 +311,9 @@
 
 	.bewerber-text {
 		min-width: 0;
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
 	}
 
 	.bewerber-status {

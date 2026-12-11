@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Avatar from '$lib/components/Avatar.svelte';
 	import { enhance } from '$app/forms';
 	import type { SubmitFunction } from '@sveltejs/kit';
 	import Card from '$lib/components/Card.svelte';
@@ -65,6 +66,7 @@
 						<ul class="member-list">
 							{#each data.ausstehendeMitglieder as mitglied (mitglied.id)}
 								<li class="member-item">
+									<Avatar name={mitglied.name} pfad={mitglied.profilbildPfad} groesse={32} />
 									<div class="member-info">
 										<span class="member-name">{mitglied.name}</span>
 										<span class="member-email">{mitglied.email}</span>
@@ -113,14 +115,22 @@
 						<ul class="member-list">
 							{#each data.dauerkarten as karte (karte.id)}
 								<li class="member-item dk-item">
+									<Avatar name={karte.besitzer.name} pfad={karte.besitzer.profilbildPfad} groesse={32} />
 									<div class="member-info">
-										<span class="member-name">{karte.bezeichnung}</span>
-										<span class="dk-details">
-											<span class="dk-besitzer">{karte.besitzer.name}</span>
-											{#if karte.platz}
-												<span>· Platz {karte.platz}</span>
-											{/if}
-										</span>
+										<!-- Besitzer als Titel; die Bezeichnung nur, wenn sie mehr sagt als „DK {Name}“ -->
+										<span class="member-name">{karte.besitzer.name}</span>
+										{#if karte.bezeichnung !== `DK ${karte.besitzer.name}` || karte.platz}
+											<span class="dk-details">
+												{#if karte.bezeichnung !== `DK ${karte.besitzer.name}`}
+													<span>{karte.bezeichnung}</span>
+												{/if}
+												{#if karte.platz}
+													<span
+														>{karte.bezeichnung !== `DK ${karte.besitzer.name}` ? '· ' : ''}Platz {karte.platz}</span
+													>
+												{/if}
+											</span>
+										{/if}
 										<span class="status-badge status-{karte.besitzer.status}">
 											{karte.besitzer.status}
 										</span>
@@ -273,6 +283,7 @@
 
 	.member-info {
 		display: flex;
+		flex: 1;
 		flex-direction: column;
 		gap: 2px;
 		min-width: 0;
@@ -371,9 +382,6 @@
 		color: var(--color-text-muted);
 	}
 
-	.dk-besitzer {
-		color: var(--color-text);
-	}
 
 	.status-badge {
 		align-self: flex-start;

@@ -15,6 +15,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 	if (!user) {
 		return {
 			mitgliedName: '',
+			mitgliedProfilbild: null,
 			meineDauerkarte: null,
 			isCardOwner: false,
 			meineOffenenFreigaben: [],
@@ -70,6 +71,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 	const alleFreienKarten = offeneFreigaben.map((f) => ({
 		freigabeId: f.id,
 		besitzerName: f.dauerkarte.besitzer.name,
+		besitzerProfilbild: f.dauerkarte.besitzer.profilbildPfad,
 		spielGegner: f.spiel.gegner,
 		spielDatum: f.spiel.datum,
 		applicationCount: f.bewerbungen.length
@@ -77,6 +79,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 
 	return {
 		mitgliedName: eigenesMitglied?.name ?? '',
+		mitgliedProfilbild: eigenesMitglied?.profilbildPfad ?? null,
 		meineDauerkarte,
 		isCardOwner: !!meineDauerkarte,
 		meineOffenenFreigaben,

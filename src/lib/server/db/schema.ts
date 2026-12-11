@@ -65,7 +65,10 @@ export const mitglieder = pgTable('mitglieder', {
 		.references(() => authUsers.id, { onDelete: 'cascade' }),
 	name: text('name').notNull(),
 	email: text('email').notNull().unique(),
-	status: mitgliedStatusEnum('status').notNull().default('ausstehend')
+	status: mitgliedStatusEnum('status').notNull().default('ausstehend'),
+	// Pfad im Supabase-Storage-Bucket 'profilbilder' (z. B. '<user-id>/<zufall>.webp');
+	// null = kein Bild, dann werden Initialen angezeigt.
+	profilbildPfad: text('profilbild_pfad')
 });
 
 export const mitgliedRollen = pgTable(

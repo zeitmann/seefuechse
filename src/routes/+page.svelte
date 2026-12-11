@@ -2,6 +2,7 @@
 	import AppVersion from '$lib/components/AppVersion.svelte';
 	import Header from '$lib/components/Header.svelte';
 	import Card from '$lib/components/Card.svelte';
+	import Avatar from '$lib/components/Avatar.svelte';
 	import MatchCard from '$lib/components/MatchCard.svelte';
 	import { formatiereUhrzeit } from '$lib/zeit';
 	import { page } from '$app/state';
@@ -10,13 +11,6 @@
 
 	// Gesetzt von /passwort-neu nach erfolgreichem Speichern.
 	const passwortGeaendert = $derived(page.url.searchParams.get('passwort') === 'geaendert');
-
-	function getInitials(name) {
-		return name
-			.split(' ')
-			.map((part) => part[0]?.toUpperCase() ?? '')
-			.join('');
-	}
 
 	const freigabenMitBewerbungen = $derived(
 		data.meineOffenenFreigaben.filter((f) => f.bewerbungen.length > 0)
@@ -34,9 +28,14 @@
 		<!-- Begrüßung mit Avatar -->
 		<section class="greeting-section">
 			<div class="greeting-header">
-				<div class="avatar" aria-label={data.mitgliedName}>
-					{getInitials(data.mitgliedName)}
-				</div>
+				<a href="/profil" class="avatar-link" aria-label="Mein Profil">
+					<Avatar
+						name={data.mitgliedName}
+						pfad={data.mitgliedProfilbild}
+						groesse={56}
+						hervorgehoben
+					/>
+				</a>
 				<div class="greeting-text">
 					<h2>Servus, {data.mitgliedName}</h2>
 					{#if data.isCardOwner && data.meineDauerkarte}
@@ -63,9 +62,11 @@
 									<p class="opponent">{freigabe.spiel.gegner} • {new Date(freigabe.spiel.datum).toLocaleDateString('de-DE')}</p>
 									<div class="applicant-avatars">
 										{#each freigabe.bewerbungen.slice(0, 3) as bewerbung}
-											<div class="mini-avatar" title={bewerbung.mitglied.name}>
-												{getInitials(bewerbung.mitglied.name)}
-											</div>
+											<Avatar
+												name={bewerbung.mitglied.name}
+												pfad={bewerbung.mitglied.profilbildPfad}
+												groesse={28}
+											/>
 										{/each}
 										{#if freigabe.bewerbungen.length > 3}
 											<div class="mini-avatar extra">+{freigabe.bewerbungen.length - 3}</div>
@@ -116,6 +117,7 @@
 					{#each data.alleFreienKarten as item}
 						<Card>
 							<div class="free-card-content">
+								<Avatar name={item.besitzerName} pfad={item.besitzerProfilbild} groesse={36} />
 								<div class="card-owner-info">
 									<p class="owner-name">{item.besitzerName}</p>
 									<p class="card-match">vs {item.spielGegner} • {new Date(item.spielDatum).toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: 'short' })}</p>
@@ -177,18 +179,10 @@
 		gap: 12px;
 	}
 
-	.avatar {
-		width: 56px;
-		height: 56px;
-		border-radius: var(--radius-full);
-		background: linear-gradient(135deg, #e8453c, #f5a623);
+	.avatar-link {
 		display: flex;
-		align-items: center;
-		justify-content: center;
-		font-size: 20px;
-		font-weight: 600;
-		color: #fff;
-		flex-shrink: 0;
+		border-radius: var(--radius-full);
+		text-decoration: none;
 	}
 
 	.greeting-text h2 {
@@ -399,12 +393,6 @@
 
 		.greeting-header {
 			gap: 10px;
-		}
-
-		.avatar {
-			width: 48px;
-			height: 48px;
-			font-size: 18px;
 		}
 
 		.greeting-text h2 {

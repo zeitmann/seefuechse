@@ -63,6 +63,7 @@ export const load: PageServerLoad = async ({ params, locals }) => {
 	const interesseListe = interesseRaw.map((i) => ({
 		mitgliedId: i.mitgliedId,
 		name: i.mitglied.name,
+		profilbildPfad: i.mitglied.profilbildPfad,
 		kannVergeben: false
 	}));
 
@@ -88,8 +89,11 @@ export const load: PageServerLoad = async ({ params, locals }) => {
 			id: f.id,
 			status: f.status,
 			besitzerName: f.dauerkarte.besitzer.name,
+			besitzerProfilbild: f.dauerkarte.besitzer.profilbildPfad,
 			kartenBezeichnung: f.dauerkarte.bezeichnung,
 			empfaengerName: f.status === 'vergeben' ? (angenommene?.mitglied.name ?? null) : null,
+			empfaengerProfilbild:
+				f.status === 'vergeben' ? (angenommene?.mitglied.profilbildPfad ?? null) : null,
 			// Ist der eingeloggte Nutzer selbst der Besitzer dieser Freigabe?
 			istBesitzer: user ? f.dauerkarte.besitzerId === user.id : false,
 			// Hat der eingeloggte Nutzer sich bereits auf diese Freigabe beworben?
@@ -99,6 +103,7 @@ export const load: PageServerLoad = async ({ params, locals }) => {
 				id: b.id,
 				mitgliedId: b.mitgliedId,
 				name: b.mitglied.name,
+				profilbildPfad: b.mitglied.profilbildPfad,
 				status: b.status
 			}))
 		};
