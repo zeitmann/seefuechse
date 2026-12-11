@@ -19,6 +19,7 @@
 - [Setup / Lokale Entwicklung](#setup--lokale-entwicklung)
 - [Deployment](#deployment)
 - [Git-Konventionen](#git-konventionen)
+- [Versionierung](#versionierung)
 - [Offene Punkte](#offene-punkte)
 
 ## Über das Projekt
@@ -157,7 +158,7 @@ Wichtig: Der „DK-Besitzer" ist keine eigene Rolle, sondern ergibt sich aus der
 
 ## Offene und gesperrte Spiele
 
-Ein Spiel ist **offen**, solange `datum >= heute` (Europe/Berlin) und noch kein Endergebnis eingetragen ist (`tore_heimteam IS NULL`); ein Spiel von heute bleibt also bis zum Ergebnis offen. Sonst ist es **gesperrt**: Freigeben, Interesse anmelden, Bewerben und Vergeben (auch nachträglich) lehnen die Server-Actions mit „Dieses Spiel hat bereits stattgefunden.“ (409) ab, ohne Datenänderung und ohne Benachrichtigung. **Zurückziehen** (Freigabe, Interesse, Bewerbung) bleibt immer erlaubt, damit sich alte Einträge aufräumen lassen. Die Regel steht an einer Stelle: `src/lib/server/spielStatus.ts`. Die Detailseite zeigt bei gesperrten Spielen nur noch das Zurückziehen; `/karte`, `/anfragen` und das Dashboard (freie Karten, eigene offene Freigaben) listen nur noch offene Spiele. Abgelehnte Aktionen erscheinen als Fehlermeldung auf der Seite, nicht als Fehlerseite.
+Ein Spiel ist **offen**, solange `datum >= heute` (Europe/Berlin) und noch kein Endergebnis eingetragen ist (`tore_heimteam IS NULL`); ein Spiel von heute bleibt also bis zum Ergebnis offen. Sonst ist es **gesperrt**: Freigeben, Interesse anmelden, Bewerben und Vergeben (auch nachträglich) lehnen die Server-Actions mit „Dieses Spiel hat bereits stattgefunden.“ (409) ab, ohne Datenänderung und ohne Benachrichtigung. **Zurückziehen** (Freigabe, Interesse, Bewerbung) bleibt immer erlaubt, damit sich alte Einträge aufräumen lassen. Die Regel steht an einer Stelle: `src/lib/server/spielStatus.ts`. Dort steht auch die Heimspiel-Regel: Dauerkarten gelten nur für Heimspiele, deshalb lehnen Freigeben und Direktvergabe bei Auswärtsspielen mit 409 ab (`wennAuswaertsFehler`); Zurückziehen bleibt erlaubt. Die Detailseite zeigt bei gesperrten Spielen nur noch das Zurückziehen; `/karte`, `/anfragen` und das Dashboard (freie Karten, eigene offene Freigaben) listen nur noch offene Spiele. Abgelehnte Aktionen erscheinen als Fehlermeldung auf der Seite, nicht als Fehlerseite.
 
 ## Rollensystem
 
@@ -172,9 +173,9 @@ Rollen werden in der App unter `/verwaltung/rollen` zugewiesen. Die Seite setzt 
 Mockups dazu liegen unter `mockups/`.
 
 - **Start** (`/`) – Dashboard mit Begrüßung, offenen Bewerbungen auf die eigene Karte (falls DK-Besitzer), den nächsten Spielen und allen aktuell club-weit freigegebenen Karten
-- **Spielplan** (`/spielplan`) – alle Spiele der Saison, Tabs Kommende/Vergangene, Filter Liga/Pokal/Europa/Testspiele, zeigt freie Karten je Spiel und kennzeichnet vorläufige Anstoßzeiten; jede Spielkachel verlinkt zur Detailseite. Die Kachel zeigt links groß Spieltag bzw. Runde (z. B. „3 Spieltag", „Achtelfinale"; ohne Runde das Datum), daneben Datum und Uhrzeit, und bei beendeten Spielen rechts das Ergebnis in Stadion-Reihenfolge (Heim : Gast). „Vergangene" enthält Spiele vor heute (Europe/Berlin) oder mit Endergebnis, „Kommende" den Rest
+- **Spielplan** (`/spielplan`) – alle Spiele der Saison, Tabs Kommende/Vergangene, Filter Liga/Pokal/Europa/Testspiele und zusätzlich Alle/Heim/Auswärts, zeigt freie Karten je Spiel und kennzeichnet vorläufige Anstoßzeiten; jede Spielkachel verlinkt zur Detailseite. Die Kachel zeigt links groß Spieltag bzw. Runde (z. B. „3 Spieltag", „Achtelfinale"; ohne Runde das Datum), daneben Datum und Uhrzeit, und bei beendeten Spielen rechts das Ergebnis in Stadion-Reihenfolge (Heim : Gast). „Vergangene" enthält Spiele vor heute (Europe/Berlin) oder mit Endergebnis, „Kommende" den Rest
 - **Spieldetail** (`/spielplan/[id]`) – ein einzelnes Spiel: eigene Karte freigeben/zurückziehen, Bewerbungen entscheiden, an Interessenten direkt vergeben; Mitglieder können sich bewerben oder Interesse anmelden/zurückziehen. Bei gespielten Spielen zeigt die Seite den Hinweis „Dieses Spiel hat bereits stattgefunden.“ und nur noch das Zurückziehen eigener Einträge
-- **Meine Dauerkarte** (`/karte`) – nur für DK-Besitzer: eigene Dauerkarte je kommendem Spiel freigeben/behalten, Bewerbungen einsehen und vergeben, Anzahl Interessenten je Spiel
+- **Meine Dauerkarte** (`/karte`) – nur für DK-Besitzer: eigene Dauerkarte je kommendem Heimspiel freigeben/behalten (Auswärtsspiele ausgeblendet, außer es gibt dort noch eine aktive Freigabe), Bewerbungen einsehen und vergeben, Anzahl Interessenten je Spiel
 - **Anfragen** (`/anfragen`) – für alle Mitglieder: eigene Interesse-Anmeldungen und Bewerbungen (zurückziehbar), für DK-Besitzer zusätzlich eigene offene Freigaben mit Bewerberliste
 - **Benachrichtigungen** (`/benachrichtigungen`) – letzte 50 Benachrichtigungen, einzeln öffnen (markiert als gelesen) oder alle als gelesen markieren; erreichbar über die Glocke im Header mit Ungelesen-Zähler
 - **Verwaltung** (`/verwaltung`) – für Admin/Vorstand: Freischaltung wartender Mitglieder, Spielplan-Sync (Button, letzter Lauf, Stichtag bestätigter Anstoßzeiten), Links zu Spielplan- und Rollenverwaltung; Dauerkarten-Übersicht mit Besitzer und dessen Status, Karten lassen sich dort (mit Bestätigung) entfernen. Angelegt werden Dauerkarten weiterhin nur über die Registrierung
@@ -305,6 +306,14 @@ Spielplan und Anstoßzeiten kommen aus der kostenlosen OpenLigaDB-API (`https://
 Commits folgen der Konvention `feat:` / `docs:` / `fix:` / `refactor:` mit Bullet-Body (z. B. `feat: Drizzle-Schema aus ER-Diagramm umgesetzt`).
 
 Größere Implementierungsschritte werden häufig als strukturierter Prompt für GitHub Copilot formuliert und dann in VS Code ausgeführt. Wiederkehrende Konventionen und der Grund für bestimmte Architekturentscheidungen stehen in `.github/copilot-instructions.md`.
+
+## Versionierung
+
+- **Semantic Versioning** in `package.json` (`MAJOR.MINOR.PATCH`). Solange die App in `0.x` ist, gilt: ein Release mit mindestens einem `feat:` erhöht MINOR (0.2.0 → 0.3.0), eins nur mit `fix:` erhöht PATCH (0.2.0 → 0.2.1). `docs:` und `refactor:` allein brauchen keine neue Version.
+- **1.0.0** ist der Start für alle Mitglieder (nach der Vorstand-Testphase).
+- Jede Version bekommt einen Eintrag in `CHANGELOG.md` (Neu / Geändert / Behoben). Kleinere Änderungen sammeln sich unter „Unveröffentlicht“.
+- Nach dem Merge auf `main` wird die Version getaggt: `git tag -a v0.2.0 -m "v0.2.0" && git push origin v0.2.0`.
+- Die App zeigt die Version auf Dashboard und Login-Seite an (`__APP_VERSION__` aus `vite.config.js`, Komponente `AppVersion.svelte`).
 
 ## Offene Punkte
 
