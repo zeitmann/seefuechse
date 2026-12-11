@@ -122,6 +122,7 @@
 					<form
 						method="POST"
 						action="?/hochladen"
+						enctype="multipart/form-data"
 						use:enhance={({ formData, cancel }) => {
 							if (!vorschauBlob) return cancel();
 							const endung = vorschauBlob.type === 'image/webp' ? 'webp' : 'jpg';

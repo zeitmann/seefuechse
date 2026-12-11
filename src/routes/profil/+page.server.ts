@@ -1,4 +1,4 @@
-import { error } from '@sveltejs/kit';
+import { error, fail } from '@sveltejs/kit';
 import { eq } from 'drizzle-orm';
 import { db } from '$lib/server/db';
 import { mitglieder } from '$lib/server/db/schema';
@@ -26,7 +26,10 @@ export const actions: Actions = {
 
 		const form = await request.formData();
 		const bild = form.get('bild');
-		if (!(bild instanceof File)) error(400, 'Kein Bild übermittelt');
+		// Als Meldung auf der Seite statt als Fehlerseite
+		if (!(bild instanceof File) || bild.size === 0) {
+			return fail(400, { fehler: 'Es kam kein Bild an. Bitte noch einmal auswählen.' });
+		}
 
 		try {
 			await profilbildSpeichern(user.id, bild);
