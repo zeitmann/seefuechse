@@ -70,3 +70,10 @@ a {
 button {
 	font-family: inherit;
 }
+
+/* Name mit kleinem Profilbild davor (z. B. „Karte von 🖼 Name“) */
+.person-inline {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}

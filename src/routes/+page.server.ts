@@ -71,6 +71,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 	const alleFreienKarten = offeneFreigaben.map((f) => ({
 		freigabeId: f.id,
 		besitzerName: f.dauerkarte.besitzer.name,
+		besitzerProfilbild: f.dauerkarte.besitzer.profilbildPfad,
 		spielGegner: f.spiel.gegner,
 		spielDatum: f.spiel.datum,
 		applicationCount: f.bewerbungen.length

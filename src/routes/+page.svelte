@@ -117,6 +117,7 @@
 					{#each data.alleFreienKarten as item}
 						<Card>
 							<div class="free-card-content">
+								<Avatar name={item.besitzerName} pfad={item.besitzerProfilbild} groesse={36} />
 								<div class="card-owner-info">
 									<p class="owner-name">{item.besitzerName}</p>
 									<p class="card-match">vs {item.spielGegner} • {new Date(item.spielDatum).toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: 'short' })}</p>

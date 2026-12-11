@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Avatar from '$lib/components/Avatar.svelte';
 	import { enhance } from '$app/forms';
 	import type { SubmitFunction } from '@sveltejs/kit';
 	import Card from '$lib/components/Card.svelte';
@@ -65,6 +66,7 @@
 						<ul class="member-list">
 							{#each data.ausstehendeMitglieder as mitglied (mitglied.id)}
 								<li class="member-item">
+									<Avatar name={mitglied.name} pfad={mitglied.profilbildPfad} groesse={32} />
 									<div class="member-info">
 										<span class="member-name">{mitglied.name}</span>
 										<span class="member-email">{mitglied.email}</span>
@@ -116,7 +118,10 @@
 									<div class="member-info">
 										<span class="member-name">{karte.bezeichnung}</span>
 										<span class="dk-details">
-											<span class="dk-besitzer">{karte.besitzer.name}</span>
+											<span class="dk-besitzer person-inline">
+												<Avatar name={karte.besitzer.name} pfad={karte.besitzer.profilbildPfad} groesse={18} />
+												{karte.besitzer.name}
+											</span>
 											{#if karte.platz}
 												<span>· Platz {karte.platz}</span>
 											{/if}
@@ -273,6 +278,7 @@
 
 	.member-info {
 		display: flex;
+		flex: 1;
 		flex-direction: column;
 		gap: 2px;
 		min-width: 0;

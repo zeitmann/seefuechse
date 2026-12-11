@@ -31,7 +31,12 @@ export const load: PageServerLoad = async ({ locals }) => {
 			syncSaison: AKTUELLE_SAISON,
 			syncIntervall: STANDARD_SYNC_INTERVALL as SyncIntervall,
 			istAdmin: false,
-			ausstehendeMitglieder: [] as { id: string; name: string; email: string }[],
+			ausstehendeMitglieder: [] as {
+				id: string;
+				name: string;
+				email: string;
+				profilbildPfad: string | null;
+			}[],
 			dauerkarten: [] as DauerkartenEintrag[]
 		};
 	}
@@ -39,7 +44,12 @@ export const load: PageServerLoad = async ({ locals }) => {
 	const istAdmin = await hatAdminRolle(user.id);
 
 	const ausstehendeMitglieder = await db
-		.select({ id: mitglieder.id, name: mitglieder.name, email: mitglieder.email })
+		.select({
+			id: mitglieder.id,
+			name: mitglieder.name,
+			email: mitglieder.email,
+			profilbildPfad: mitglieder.profilbildPfad
+		})
 		.from(mitglieder)
 		.where(eq(mitglieder.status, 'ausstehend'));
 

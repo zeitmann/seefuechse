@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Avatar from '$lib/components/Avatar.svelte';
 	import { enhance } from '$app/forms';
 	import Card from './Card.svelte';
 	import { mitNeuladenBeiFehler } from '$lib/enhance';
@@ -18,9 +19,9 @@
 		status: 'offen' | 'vergeben' | 'zurueckgezogen';
 		bewerbungen: Array<{
 			mitgliedId: string;
-			mitglied: { name: string };
+			mitglied: { name: string; profilbildPfad: string | null };
 		}>;
-		vergebenAnMitglied: { name: string } | null;
+		vergebenAnMitglied: { name: string; profilbildPfad: string | null } | null;
 	} | null;
 
 	let {
@@ -95,8 +96,18 @@
 
 		<!-- Zusatz-Bereich je nach Status -->
 		{#if istVergeben}
-			<p class="status-vergeben">
-				Vergeben an {freigabe?.vergebenAnMitglied?.name ?? '—'}
+			<p class="status-vergeben person-inline">
+				Vergeben an
+				{#if freigabe?.vergebenAnMitglied}
+					<Avatar
+						name={freigabe.vergebenAnMitglied.name}
+						pfad={freigabe.vergebenAnMitglied.profilbildPfad}
+						groesse={18}
+					/>
+					{freigabe.vergebenAnMitglied.name}
+				{:else}
+					—
+				{/if}
 			</p>
 		{:else if zeigeBewerber && istFreigegeben && freigabe && freigabe.bewerbungen.length > 0}
 			<div class="bewerber-liste">
@@ -105,7 +116,10 @@
 						<input type="hidden" name="freigabeId" value={freigabe.id} />
 						<input type="hidden" name="mitgliedId" value={bewerbung.mitgliedId} />
 						<div class="bewerber-row">
-							<span class="bewerber-name">{bewerbung.mitglied.name}</span>
+							<span class="bewerber-name person-inline">
+								<Avatar name={bewerbung.mitglied.name} pfad={bewerbung.mitglied.profilbildPfad} groesse={24} />
+								{bewerbung.mitglied.name}
+							</span>
 							<button type="submit" class="btn-vergeben">Vergeben</button>
 						</div>
 					</form>

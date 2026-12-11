@@ -25,6 +25,7 @@ type MeineBewerbung = {
 	datum: string;
 	wettbewerb: string;
 	besitzerName: string;
+	besitzerProfilbild: string | null;
 };
 
 type EigeneOffeneFreigabe = {
@@ -93,7 +94,8 @@ export const load: PageServerLoad = async ({ locals }) => {
 			gegner: b.freigabe.spiel.gegner,
 			datum: b.freigabe.spiel.datum,
 			wettbewerb: b.freigabe.spiel.wettbewerb,
-			besitzerName: b.freigabe.dauerkarte.besitzer.name
+			besitzerName: b.freigabe.dauerkarte.besitzer.name,
+			besitzerProfilbild: b.freigabe.dauerkarte.besitzer.profilbildPfad
 		}));
 
 	// 3. Eigene offene Freigaben zu offenen Spielen mit Bewerberliste – nur wenn

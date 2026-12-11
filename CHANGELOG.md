@@ -8,7 +8,7 @@ Alle nennenswerten Änderungen an der Seefüchse-App. Format angelehnt an
 
 ### Neu
 - Profilbild: Auf der neuen Seite `/profil` (Klick auf den eigenen Avatar im Dashboard) kann jedes Mitglied ein Bild hochladen, ändern oder entfernen. Das Bild wird im Browser quadratisch auf 256 px (WebP) verkleinert und in Supabase Storage (Bucket `profilbilder`) gespeichert.
-- Profilbilder erscheinen statt Initialen im Dashboard, bei Bewerbern und Interessenten (Spieldetail, Anfragen) und in der Rollen-Verwaltung. Ohne Bild bleiben die Initialen.
+- Profilbilder erscheinen überall, wo Personen angezeigt werden: Dashboard (eigenes Profil, Bewerber, freie Karten), Spieldetail (Freigaben, Empfänger, Bewerber, Interessenten), Anfragen, Meine Karte, Verwaltung (Freischaltung, Dauerkarten, Rollen). Ohne Bild bleiben die Initialen.
 - Datenbank: neue Spalte `mitglieder.profilbild_pfad` (SQL in `DB-stucture/sql/2026-12-11_profilbild.sql`).
 
 ## [0.2.0] – 2026-12-11

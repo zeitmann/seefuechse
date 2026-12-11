@@ -80,7 +80,10 @@
 								<div class="zeile-info">
 									<p class="zeile-titel">{bewerbung.gegner}</p>
 									<p class="zeile-sub">{metaZeile(bewerbung.wettbewerb, bewerbung.datum)}</p>
-									<p class="zeile-sub">Karte von {bewerbung.besitzerName}</p>
+									<p class="zeile-sub person-inline">
+										Karte von <Avatar name={bewerbung.besitzerName} pfad={bewerbung.besitzerProfilbild} groesse={18} />
+										{bewerbung.besitzerName}
+									</p>
 								</div>
 								<div class="zeile-aktion">
 									<span class="status-badge status-{bewerbung.status}">

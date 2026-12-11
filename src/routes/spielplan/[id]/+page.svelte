@@ -183,11 +183,15 @@
 					{#each data.freigabenFuerSpiel as freigabe (freigabe.id)}
 						<Card>
 							<div class="freigabe-item">
+								<Avatar name={freigabe.besitzerName} pfad={freigabe.besitzerProfilbild} groesse={36} />
 								<div class="freigabe-info">
 									<p class="freigabe-besitzer">{freigabe.besitzerName}</p>
 									<p class="freigabe-karte">{freigabe.kartenBezeichnung}</p>
 									{#if freigabe.status === 'vergeben' && freigabe.empfaengerName}
-										<p class="freigabe-empfaenger">an {freigabe.empfaengerName}</p>
+										<p class="freigabe-empfaenger person-inline">
+											an <Avatar name={freigabe.empfaengerName} pfad={freigabe.empfaengerProfilbild} groesse={18} />
+											{freigabe.empfaengerName}
+										</p>
 									{/if}
 								</div>
 								<span class="status-badge status-{freigabe.status}">

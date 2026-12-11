@@ -6,7 +6,11 @@ export type DauerkartenEintrag = {
 	id: string;
 	bezeichnung: string;
 	platz: string | null;
-	besitzer: { name: string; status: 'ausstehend' | 'aktiv' | 'abgelehnt' };
+	besitzer: {
+		name: string;
+		status: 'ausstehend' | 'aktiv' | 'abgelehnt';
+		profilbildPfad: string | null;
+	};
 };
 
 /**
@@ -17,7 +21,7 @@ export type DauerkartenEintrag = {
 export async function dauerkartenUebersicht(): Promise<DauerkartenEintrag[]> {
 	const karten = await db.query.dauerkarten.findMany({
 		columns: { id: true, bezeichnung: true, platz: true },
-		with: { besitzer: { columns: { name: true, status: true } } }
+		with: { besitzer: { columns: { name: true, status: true, profilbildPfad: true } } }
 	});
 
 	return karten.sort(
