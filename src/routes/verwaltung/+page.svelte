@@ -115,17 +115,22 @@
 						<ul class="member-list">
 							{#each data.dauerkarten as karte (karte.id)}
 								<li class="member-item dk-item">
+									<Avatar name={karte.besitzer.name} pfad={karte.besitzer.profilbildPfad} groesse={32} />
 									<div class="member-info">
-										<span class="member-name">{karte.bezeichnung}</span>
-										<span class="dk-details">
-											<span class="dk-besitzer person-inline">
-												<Avatar name={karte.besitzer.name} pfad={karte.besitzer.profilbildPfad} groesse={18} />
-												{karte.besitzer.name}
+										<!-- Besitzer als Titel; die Bezeichnung nur, wenn sie mehr sagt als „DK {Name}“ -->
+										<span class="member-name">{karte.besitzer.name}</span>
+										{#if karte.bezeichnung !== `DK ${karte.besitzer.name}` || karte.platz}
+											<span class="dk-details">
+												{#if karte.bezeichnung !== `DK ${karte.besitzer.name}`}
+													<span>{karte.bezeichnung}</span>
+												{/if}
+												{#if karte.platz}
+													<span
+														>{karte.bezeichnung !== `DK ${karte.besitzer.name}` ? '· ' : ''}Platz {karte.platz}</span
+													>
+												{/if}
 											</span>
-											{#if karte.platz}
-												<span>· Platz {karte.platz}</span>
-											{/if}
-										</span>
+										{/if}
 										<span class="status-badge status-{karte.besitzer.status}">
 											{karte.besitzer.status}
 										</span>
@@ -377,9 +382,6 @@
 		color: var(--color-text-muted);
 	}
 
-	.dk-besitzer {
-		color: var(--color-text);
-	}
 
 	.status-badge {
 		align-self: flex-start;
