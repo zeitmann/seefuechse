@@ -55,10 +55,18 @@ export const load: PageServerLoad = async ({ locals }) => {
 		: [];
 	const interesseProSpiel = new Map(interesseCounts.map((r) => [r.spielId, r.anzahl]));
 
-	const spieleMitFreigabe = kommendeSpiele.map((spiel) => {
-		const freigabe = meineFreigaben.find((f) => f.spielId === spiel.id) ?? null;
-		return { spiel, freigabe, interesseAnzahl: interesseProSpiel.get(spiel.id) ?? 0 };
-	});
+	// Dauerkarten gelten nur für Heimspiele: Auswärtsspiele werden ausgeblendet.
+	// Ausnahme: eine ältere, noch aktive Freigabe (offen/vergeben) bleibt sichtbar,
+	// damit sie hier weiter verwaltet bzw. zurückgezogen werden kann.
+	const spieleMitFreigabe = kommendeSpiele
+		.map((spiel) => {
+			const freigabe = meineFreigaben.find((f) => f.spielId === spiel.id) ?? null;
+			return { spiel, freigabe, interesseAnzahl: interesseProSpiel.get(spiel.id) ?? 0 };
+		})
+		.filter(
+			({ spiel, freigabe }) =>
+				spiel.heimAuswaerts === 'heim' || (freigabe !== null && freigabe.status !== 'zurueckgezogen')
+		);
 
 	// Zählt nur offene Freigaben zu offenen Spielen (wie die Liste darunter).
 	const freigegebenCount = spieleMitFreigabe.filter((s) => s.freigabe?.status === 'offen').length;

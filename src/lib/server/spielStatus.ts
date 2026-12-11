@@ -62,6 +62,25 @@ export async function wennGesperrtFehler(spielId: string): Promise<void> {
 	if (!istSpielOffen(spiel)) error(409, SPIEL_GESPERRT_MELDUNG);
 }
 
+/** Meldung, wenn jemand eine Dauerkarte für ein Auswärtsspiel freigeben will. */
+export const NUR_HEIMSPIEL_MELDUNG =
+	'Dauerkarten gelten nur für Heimspiele. Auswärtsspiele können nicht freigegeben werden.';
+
+/**
+ * Dauerkarten gibt es nur für Heimspiele: Freigeben und Vergeben einer
+ * Dauerkarte ist bei Auswärtsspielen nicht möglich. Wirft 404, wenn das Spiel
+ * fehlt, sonst 409 mit NUR_HEIMSPIEL_MELDUNG. Eine reine Vorabprüfung reicht,
+ * weil sich heim_auswaerts eines Spiels praktisch nie ändert.
+ */
+export async function wennAuswaertsFehler(spielId: string): Promise<void> {
+	const spiel = await db.query.spiele.findFirst({
+		columns: { heimAuswaerts: true },
+		where: eq(spiele.id, spielId)
+	});
+	if (!spiel) error(404, 'Spiel nicht gefunden');
+	if (spiel.heimAuswaerts !== 'heim') error(409, NUR_HEIMSPIEL_MELDUNG);
+}
+
 /** Lesezugriff, den sowohl `db` als auch eine Transaktion bietet. */
 type Ausfuehrer = Pick<typeof db, 'select'>;
 
