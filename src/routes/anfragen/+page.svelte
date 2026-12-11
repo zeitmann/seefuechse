@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Avatar from '$lib/components/Avatar.svelte';
 	import { enhance } from '$app/forms';
 	import Header from '$lib/components/Header.svelte';
 	import Card from '$lib/components/Card.svelte';
@@ -124,6 +125,7 @@
 									{#each freigabe.bewerberListe as bewerber (bewerber.id)}
 										<div class="bewerber-zeile">
 											<span class="bewerber-text">
+												<Avatar name={bewerber.name} pfad={bewerber.profilbildPfad} groesse={24} />
 												{bewerber.name}
 												<span class="bewerber-status">({bewerber.status})</span>
 											</span>
@@ -306,6 +308,9 @@
 
 	.bewerber-text {
 		min-width: 0;
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
 	}
 
 	.bewerber-status {

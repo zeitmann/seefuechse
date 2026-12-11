@@ -5,6 +5,7 @@
 	import { ChevronDown, ChevronUp } from '@lucide/svelte';
 	import type { SubmitFunction } from '@sveltejs/kit';
 	import Card from '$lib/components/Card.svelte';
+	import Avatar from '$lib/components/Avatar.svelte';
 	import type { PageData, ActionData } from './$types';
 
 	let {
@@ -77,9 +78,12 @@
 			aria-expanded={offen}
 			onclick={ontoggle}
 		>
-			<span class="member-ident">
-				<span class="member-name">{mitglied.name}</span>
-				<span class="member-email">{mitglied.email}</span>
+			<span class="member-person">
+				<Avatar name={mitglied.name} pfad={mitglied.profilbildPfad} groesse={32} />
+				<span class="member-ident">
+					<span class="member-name">{mitglied.name}</span>
+					<span class="member-email">{mitglied.email}</span>
+				</span>
 			</span>
 			{#if offen}
 				<ChevronUp size={18} aria-hidden="true" />
@@ -168,6 +172,13 @@
 		font: inherit;
 		text-align: left;
 		cursor: pointer;
+	}
+
+	.member-person {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		min-width: 0;
 	}
 
 	.member-ident {

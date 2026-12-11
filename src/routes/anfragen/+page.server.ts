@@ -37,6 +37,7 @@ type EigeneOffeneFreigabe = {
 		id: string;
 		mitgliedId: string;
 		name: string;
+		profilbildPfad: string | null;
 		status: 'angefragt' | 'angenommen' | 'abgelehnt';
 	}[];
 };
@@ -131,6 +132,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 					id: b.id,
 					mitgliedId: b.mitgliedId,
 					name: b.mitglied.name,
+					profilbildPfad: b.mitglied.profilbildPfad,
 					status: b.status
 				}))
 			}));

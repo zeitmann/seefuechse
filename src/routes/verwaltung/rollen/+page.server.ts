@@ -30,6 +30,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 			name: mitglieder.name,
 			email: mitglieder.email,
 			status: mitglieder.status,
+			profilbildPfad: mitglieder.profilbildPfad,
 			rolleId: rollen.id,
 			rolleName: rollen.name
 		})
@@ -43,6 +44,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 		name: z.name,
 		email: z.email,
 		status: z.status,
+		profilbildPfad: z.profilbildPfad,
 		rolleId: z.rolleId ?? null,
 		rolleName: z.rolleName ?? null
 	}));

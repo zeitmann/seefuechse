@@ -63,6 +63,7 @@ export const load: PageServerLoad = async ({ params, locals }) => {
 	const interesseListe = interesseRaw.map((i) => ({
 		mitgliedId: i.mitgliedId,
 		name: i.mitglied.name,
+		profilbildPfad: i.mitglied.profilbildPfad,
 		kannVergeben: false
 	}));
 
@@ -99,6 +100,7 @@ export const load: PageServerLoad = async ({ params, locals }) => {
 				id: b.id,
 				mitgliedId: b.mitgliedId,
 				name: b.mitglied.name,
+				profilbildPfad: b.mitglied.profilbildPfad,
 				status: b.status
 			}))
 		};

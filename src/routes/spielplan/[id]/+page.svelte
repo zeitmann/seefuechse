@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Avatar from '$lib/components/Avatar.svelte';
 	import { enhance } from '$app/forms';
 	import Header from '$lib/components/Header.svelte';
 	import Card from '$lib/components/Card.svelte';
@@ -150,7 +151,10 @@
 					<div class="interessenten-liste">
 						{#each data.interesseListe as person (person.mitgliedId)}
 							<div class="interessent-zeile">
-								<span class="interessent-name">{person.name}</span>
+								<span class="interessent-name">
+									<Avatar name={person.name} pfad={person.profilbildPfad} groesse={24} />
+									{person.name}
+								</span>
 								{#if person.kannVergeben}
 									<form method="POST" action="?/vergebenAusInteresse" use:enhance={mitNeuladenBeiFehler}>
 										<input type="hidden" name="dauerkarteId" value={data.eigeneDauerkarteId} />
@@ -222,6 +226,7 @@
 									{#each freigabe.bewerberListe as bewerber (bewerber.id)}
 										<div class="bewerber-zeile">
 											<span class="bewerber-text">
+												<Avatar name={bewerber.name} pfad={bewerber.profilbildPfad} groesse={24} />
 												{bewerber.name}
 												<span class="bewerber-status">({bewerber.status})</span>
 											</span>
@@ -575,6 +580,9 @@
 
 	.bewerber-text {
 		min-width: 0;
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
 	}
 
 	.bewerber-status {
@@ -621,6 +629,9 @@
 
 	.interessent-name {
 		min-width: 0;
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
 	}
 
 	/* INTERESSE */

@@ -15,6 +15,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 	if (!user) {
 		return {
 			mitgliedName: '',
+			mitgliedProfilbild: null,
 			meineDauerkarte: null,
 			isCardOwner: false,
 			meineOffenenFreigaben: [],
@@ -77,6 +78,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 
 	return {
 		mitgliedName: eigenesMitglied?.name ?? '',
+		mitgliedProfilbild: eigenesMitglied?.profilbildPfad ?? null,
 		meineDauerkarte,
 		isCardOwner: !!meineDauerkarte,
 		meineOffenenFreigaben,
