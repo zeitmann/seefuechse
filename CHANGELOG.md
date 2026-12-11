@@ -18,6 +18,7 @@ Vorschläge aus der Vorstand-Testphase.
 
 ### Geändert
 - Meine Karte: „Kommende Heimspiele freigeben“ zeigt nur noch Heimspiele, weil Dauerkarten nur dort gelten. Eine bereits aktive Freigabe für ein Auswärtsspiel bleibt sichtbar, damit sie zurückgezogen werden kann.
+- Spieldetail: der Abschnitt „Deine Dauerkarte für dieses Spiel“ erscheint bei Auswärtsspielen nicht mehr (außer bei einer noch aktiven Freigabe).
 - Server: Freigeben und Direktvergabe einer Dauerkarte sind bei Auswärtsspielen gesperrt (409 mit Hinweis). Zurückziehen bleibt erlaubt.
 
 ## [0.1.0] – 2026-11-17
