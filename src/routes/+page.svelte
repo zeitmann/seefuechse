@@ -1,4 +1,5 @@
 <script>
+	import AppVersion from '$lib/components/AppVersion.svelte';
 	import Header from '$lib/components/Header.svelte';
 	import Card from '$lib/components/Card.svelte';
 	import MatchCard from '$lib/components/MatchCard.svelte';
@@ -132,6 +133,8 @@
 				</div>
 			</section>
 		{/if}
+
+		<AppVersion />
 	</main>
 </div>
 

@@ -90,7 +90,8 @@
 
 		<!-- Dauerkarte-Abschnitt – bei gesperrtem Spiel nur, wenn es eine offene
 		     (zurückziehbare) oder vergebene (nur Anzeige) eigene Freigabe gibt -->
-		{#if data.hasDauerkarte && (data.spielOffen || data.freigabe?.status === 'offen' || data.freigabe?.status === 'vergeben')}
+		<!-- Dauerkarten gelten nur für Heimspiele: auswärts nur eine noch aktive Freigabe zeigen. -->
+		{#if data.hasDauerkarte && ((data.spielOffen && data.spiel.heimAuswaerts === 'heim') || data.freigabe?.status === 'offen' || data.freigabe?.status === 'vergeben')}
 			<section class="freigabe-section">
 				<h3 class="section-title">Deine Dauerkarte für dieses Spiel</h3>
 				<FreigabeZeile

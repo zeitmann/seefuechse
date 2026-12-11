@@ -13,6 +13,15 @@
 	let aktiveTab: Tab = $state('kommend');
 	let aktiveFilter: Filter = $state('alle');
 
+	// Zweite, unabhängige Filterzeile: Heim- oder Auswärtsspiele (Wunsch aus der Testphase).
+	type Ort = 'alle' | 'heim' | 'auswaerts';
+	let aktiverOrt: Ort = $state('alle');
+	const ortOptionen: [Ort, string][] = [
+		['alle', 'Alle'],
+		['heim', 'Heim'],
+		['auswaerts', 'Auswärts']
+	];
+
 	const filterOptionen: [Filter, string][] = [
 		['alle', 'Alle'],
 		['liga', 'Liga'],
@@ -40,9 +49,12 @@
 				? data.spiele.filter((s) => !istVergangen(s))
 				: data.spiele.filter(istVergangen).reverse();
 
-		if (aktiveFilter === 'alle') return nachTab;
+		const nachOrt =
+			aktiverOrt === 'alle' ? nachTab : nachTab.filter((s) => s.heimAuswaerts === aktiverOrt);
+
+		if (aktiveFilter === 'alle') return nachOrt;
 		const erlaubt = wettbewerbMap[aktiveFilter];
-		return nachTab.filter((s) => erlaubt.includes(s.wettbewerb));
+		return nachOrt.filter((s) => erlaubt.includes(s.wettbewerb));
 	});
 </script>
 
@@ -80,6 +92,20 @@
 					class="filter-btn"
 					class:active={aktiveFilter === key}
 					onclick={() => (aktiveFilter = key)}
+				>
+					{label}
+				</button>
+			{/each}
+		</div>
+
+		<!-- Ort-Filter: Heim / Auswärts -->
+		<div class="filter-bar" role="group" aria-label="Heim- oder Auswärtsspiele">
+			{#each ortOptionen as [key, label] (key)}
+				<button
+					class="filter-btn"
+					class:active={aktiverOrt === key}
+					aria-pressed={aktiverOrt === key}
+					onclick={() => (aktiverOrt = key)}
 				>
 					{label}
 				</button>

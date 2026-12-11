@@ -155,7 +155,11 @@ export const load: PageServerLoad = async ({ params, locals }) => {
 	// Freigabe fehlt oder 'offen' ist, und nur für Personen ohne offene Bewerbung ('angefragt') darauf –
 	// die haben ihren Vergeben-Button bereits in der Freigaben-Liste.
 	// Reine UI-Logik; die Actions prüfen die Berechtigung selbst.
-	const freigabeErlaubtVergabe = spielOffen && (!freigabe || freigabe.status === 'offen');
+	// Dauerkarten gelten nur für Heimspiele, daher bei Auswärtsspielen nie.
+	const freigabeErlaubtVergabe =
+		spielOffen &&
+		spiel.heimAuswaerts === 'heim' &&
+		(!freigabe || freigabe.status === 'offen');
 	const mitOffenerBewerbung = new Set(
 		freigabe?.status === 'offen'
 			? freigabe.bewerbungen.filter((b) => b.status === 'angefragt').map((b) => b.mitgliedId)

@@ -40,10 +40,10 @@
 
 			<!-- Kommende Spiele freigeben -->
 			<section class="spiele-section">
-				<h3 class="section-title">Kommende Spiele freigeben</h3>
+				<h3 class="section-title">Kommende Heimspiele freigeben</h3>
 
 				{#if data.spieleMitFreigabe.length === 0}
-					<p class="empty-state">Keine kommenden Spiele.</p>
+					<p class="empty-state">Keine kommenden Heimspiele.</p>
 				{:else}
 					<div class="spiele-liste">
 						{#each data.spieleMitFreigabe as item (item.spiel.id)}

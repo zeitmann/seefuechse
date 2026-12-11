@@ -12,6 +12,7 @@ import { eq, and, ne, inArray, sql } from 'drizzle-orm';
 import {
 	spielOffenBedingung,
 	spielOffenSperren,
+	wennAuswaertsFehler,
 	wennGesperrtFehler
 } from '$lib/server/spielStatus';
 import {
@@ -34,6 +35,12 @@ export async function toggleFreigabe(userId: string, spielId: string): Promise<v
 
 	// Nur wenn die Freigabe danach 'offen' ist, wird benachrichtigt.
 	let jetztOffen = false;
+
+	// Freigeben nur bei Heimspielen (Dauerkarten gelten nicht auswärts).
+	// Zurückziehen bzw. 'vergeben' bleibt davon unberührt.
+	if (!vorhandeneFreigabe || vorhandeneFreigabe.status === 'zurueckgezogen') {
+		await wennAuswaertsFehler(spielId);
+	}
 
 	// Freigeben (neu oder erneut) nur bei offenem Spiel – geprüft atomar im
 	// selben Statement (spielOffenBedingung). Zurückziehen bleibt immer erlaubt.
@@ -318,6 +325,9 @@ export async function vergebenAnMitInteresse(
 	if (!dauerkarte || dauerkarte.besitzerId !== userId) {
 		error(403, 'Keine Berechtigung');
 	}
+
+	// Dauerkarten gelten nur für Heimspiele.
+	await wennAuswaertsFehler(spielId);
 
 	const vergabe = await db.transaction(async (tx) => {
 		// Spiel muss offen sein; die Zeilensperre (FOR SHARE) hält das bis zum

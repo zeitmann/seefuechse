@@ -1,4 +1,6 @@
 <script lang="ts">
+	import AuthKopf from '$lib/components/AuthKopf.svelte';
+	import AppVersion from '$lib/components/AppVersion.svelte';
 	import { enhance } from '$app/forms';
 	import Card from '$lib/components/Card.svelte';
 	import type { ActionData } from './$types';
@@ -8,10 +10,7 @@
 </script>
 
 <main class="auth-page">
-	<div class="auth-header">
-		<h1 class="auth-title">Seefüchse</h1>
-		<p class="auth-subtitle">Mitglieder-App</p>
-	</div>
+	<AuthKopf />
 
 	<Card>
 		<h2 class="form-heading">Anmelden</h2>
@@ -67,6 +66,8 @@
 			Noch kein Konto? <a href="/registrieren">Registrieren</a>
 		</p>
 	</Card>
+
+	<AppVersion />
 </main>
 
 <style>
@@ -77,23 +78,6 @@
 		justify-content: center;
 		gap: 24px;
 		padding: 24px 0 40px;
-	}
-
-	.auth-header {
-		text-align: center;
-	}
-
-	.auth-title {
-		margin: 0;
-		font-size: 28px;
-		font-weight: 800;
-		color: var(--color-accent);
-	}
-
-	.auth-subtitle {
-		margin: 4px 0 0;
-		color: var(--color-text-muted);
-		font-size: 14px;
 	}
 
 	.form-heading {
